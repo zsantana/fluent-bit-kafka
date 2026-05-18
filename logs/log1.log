@@ -1,0 +1,14 @@
+[2026-05-16 23:16:02.112] [WARNING] [VCX-CLEARING] [FILE-SETT-20260516-001] Registro com diferença de valor - TXN-987654329 | Valor original: 89.90 | Valor clearing: 89.00 | Diferença: R$ 0,90
+[2026-05-16 23:17:18.945] [ERROR] [VCX-CLEARING] Falha no envio do arquivo para VisaNet - Arquivo: SETT_VISA_20260516_002.txt | Erro: Connection timeout | Tentativa: 2/3
+[2026-05-16 23:20:33.567] [ERROR] [VCX-CLEARING] [TXN-987654331] Transação rejeitada no clearing - Response Code: 05 (Do Not Honor) | Motivo: Chargeback suspeito
+[2026-05-16 23:22:10.890] [FATAL] [VCX-CLEARING] Erro crítico na geração do arquivo de liquidação - Exception: OutOfMemoryError | Arquivos em processamento: 12 | Memoria usada: 98%
+[2026-05-16 23:25:47.123] [WARNING] [VCX-CLEARING] [FILE-SETT-20260516-003] Arquivo com mais de 5% de registros rejeitados - Total rejeitado: 87 | Percentual: 6.8%
+[2026-05-16 23:30:12.456] [ERROR] [VCX-CLEARING] Falha na comunicação com o banco emissor - Banco: Banco do Brasil | Erro: SSLHandshakeException | Tentativa: 1/3
+[2026-05-16 23:35:29.789] [ERROR] [VCX-CLEARING] [TXN-987654332] Transação com divergência de valor - Valor original: 150.00 | Valor clearing: 149.50 | Diferença: R$ 0,50
+[2026-05-16 23:40:45.012] [FATAL] [VCX-CLEARING] Erro crítico no processamento do arquivo de liquidação - Exception: SQLException | Detalhes: Deadlock encontrado ao tentar obter bloqueio | Arquivo: SETT_VISA_20260516_004.txt
+[2026-05-16 23:45:00.345] [WARNING] [VCX-CLEARING] [FILE-SETT-20260516-005] Arquivo com registros duplicados - Total duplicados: 45 | Percentual: 3.2%
+[2026-05-16 23:50:15.678] [ERROR] [VCX-CLEARING] Falha no envio do arquivo para VisaNet - Arquivo:                  SETT_VISA_20260516_005.txt | Erro: Connection timeout | Tentativa: 3/3
+[2026-05-16 23:55:30.901] [ERROR] [VCX-CLEARING] [TXN-987654333] Transação rejeitada no clearing - Response Code: 51 (Insufficient Funds) | Motivo: Saldo insuficiente
+[2026-05-16 23:59:45.234] [FATAL] [VCX-CLEARING] Erro crítico na geração do arquivo de liquidação - Exception: IOException | Detalhes: Falha ao escrever no arquivo de saída | Arquivo: SETT_VISA_20260516_006.txt  
+[2026-05-16 23:59:45.234] [FATAL] [VCX-CLEARING] Erro crítico na geração do arquivo de liquidação - Exception: IOException | Detalhes: Falha ao escrever no arquivo de saída | Arquivo: SETT_VISA_20260516_006.txt  
+[2026-05-16 23:59:45.235] [FATAL] [VCX-CLEARING] Erro crítico na geração do arquivo de liquidação - Exception: IOException | Detalhes: Falha ao escrever no arquivo de saída | Arquivo: SETT_VISA_20260516_006.txt

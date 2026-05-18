@@ -1,0 +1,112 @@
+{
+	"timestamp": 1778976020.901,
+	"aplicacao": "vcx-clearing",
+	"total": 13,
+	"flush_at": "2026-05-17T00:02:36Z",
+	"registros": [
+		{
+			"mensagem": "Falha no envio do arquivo para VisaNet - Arquivo: SETT_VISA_20260516_002.txt | Erro: Connection timeout | Tentativa: 2/3",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Transação rejeitada no clearing - Response Code: 05 (Do Not Honor) | Motivo: Chargeback suspeito",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "TXN-987654331"
+		},
+		{
+			"mensagem": "Erro crítico na geração do arquivo de liquidação - Exception: OutOfMemoryError | Arquivos em processamento: 12 | Memoria usada: 98%",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "FATAL",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Arquivo com mais de 5% de registros rejeitados - Total rejeitado: 87 | Percentual: 6.8%",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "WARNING",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "FILE-SETT-20260516-003"
+		},
+		{
+			"mensagem": "Falha na comunicação com o banco emissor - Banco: Banco do Brasil | Erro: SSLHandshakeException | Tentativa: 1/3",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Transação com divergência de valor - Valor original: 150.00 | Valor clearing: 149.50 | Diferença: R$ 0,50",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "TXN-987654332"
+		},
+		{
+			"mensagem": "Erro crítico no processamento do arquivo de liquidação - Exception: SQLException | Detalhes: Deadlock encontrado ao tentar obter bloqueio | Arquivo: SETT_VISA_20260516_004.txt",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "FATAL",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Arquivo com registros duplicados - Total duplicados: 45 | Percentual: 3.2%",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "WARNING",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "FILE-SETT-20260516-005"
+		},
+		{
+			"mensagem": "Falha no envio do arquivo para VisaNet - Arquivo:                  SETT_VISA_20260516_005.txt | Erro: Connection timeout | Tentativa: 3/3",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Transação rejeitada no clearing - Response Code: 51 (Insufficient Funds) | Motivo: Saldo insuficiente",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "ERROR",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "TXN-987654333"
+		},
+		{
+			"mensagem": "Erro crítico na geração do arquivo de liquidação - Exception: IOException | Detalhes: Falha ao escrever no arquivo de saída | Arquivo: SETT_VISA_20260516_006.txt",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "FATAL",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Erro crítico na geração do arquivo de liquidação - Exception: IOException | Detalhes: Falha ao escrever no arquivo de saída | Arquivo: SETT_VISA_20260516_006.txt",
+			"timestamp": "2026-05-16T23:58:59Z",
+			"level": "FATAL",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": ""
+		},
+		{
+			"mensagem": "Registro com diferença de valor - Valor original: 99,90 | Valor clearing: 99,00 | Diferença: R$ 0,90",
+			"timestamp": "2026-05-17T00:02:36Z",
+			"level": "WARNING",
+			"aplicacao": "vcx-clearing",
+			"sistema": "VCX-CLEARING",
+			"contexto": "TXN-987654409"
+		}
+	]
+}

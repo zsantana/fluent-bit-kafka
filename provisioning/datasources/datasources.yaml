@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: Static-Cartoes
+    type: marcusolsson-static-datasource
+    uid: static-cartoes-uid-001
+    access: proxy
+    isDefault: true
+    editable: true
+    orgId: 1
+    version: 1   # adicione isso

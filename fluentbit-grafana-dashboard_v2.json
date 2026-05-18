@@ -1,0 +1,686 @@
+{
+  "uid": "fluentbit-dashboard",
+  "title": "Fluent-Bit Metrics",
+  "tags": ["fluentbit", "logs"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "label": "Datasource",
+        "query": "prometheus",
+        "current": {},
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+
+    {
+      "id": 1,
+      "title": "Informações do Build",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 3 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "textMode": "value_and_name",
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_build_info",
+          "legendFormat": "v{{version}} - {{edition}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 2,
+      "title": "Uptime (segundos)",
+      "type": "stat",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 3 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "textMode": "auto",
+        "colorMode": "value",
+        "unit": "s"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_uptime",
+          "legendFormat": "Uptime",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 3,
+      "title": "Process Start Time",
+      "type": "stat",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 3 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "textMode": "auto",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso"
+        }
+      },
+      "targets": [
+        {
+          "expr": "process_start_time_seconds * 1000",
+          "legendFormat": "Start Time",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 10,
+      "title": "── INPUT ──",
+      "type": "text",
+      "gridPos": { "x": 0, "y": 3, "w": 24, "h": 1 },
+      "options": {
+        "content": "## 📥 Input",
+        "mode": "markdown"
+      }
+    },
+
+    {
+      "id": 11,
+      "title": "Input - Total de Records",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_input_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 12,
+      "title": "Input - Total de Bytes",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_input_bytes_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 13,
+      "title": "Input - Arquivos Abertos / Fechados / Rotacionados (tail.0)",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 11, "w": 8, "h": 4 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "textMode": "auto",
+        "colorMode": "background",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_input_files_opened_total{name=\"tail.0\"}",
+          "legendFormat": "Abertos",
+          "refId": "A"
+        },
+        {
+          "expr": "fluentbit_input_files_closed_total{name=\"tail.0\"}",
+          "legendFormat": "Fechados",
+          "refId": "B"
+        },
+        {
+          "expr": "fluentbit_input_files_rotated_total{name=\"tail.0\"}",
+          "legendFormat": "Rotacionados",
+          "refId": "C"
+        }
+      ]
+    },
+
+    {
+      "id": 14,
+      "title": "Input - Linhas Longas Ignoradas / Truncadas (tail.0)",
+      "type": "stat",
+      "gridPos": { "x": 8, "y": 11, "w": 8, "h": 4 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "textMode": "auto",
+        "colorMode": "background",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_input_long_line_skipped_total{name=\"tail.0\"}",
+          "legendFormat": "Long Line Skipped",
+          "refId": "A"
+        },
+        {
+          "expr": "fluentbit_input_long_line_truncated_total{name=\"tail.0\"}",
+          "legendFormat": "Long Line Truncated",
+          "refId": "B"
+        },
+        {
+          "expr": "fluentbit_input_multiline_truncated_total{name=\"tail.0\"}",
+          "legendFormat": "Multiline Truncated",
+          "refId": "C"
+        }
+      ]
+    },
+
+    {
+      "id": 15,
+      "title": "Input - Records Acumulados por Source",
+      "type": "bargauge",
+      "gridPos": { "x": 16, "y": 11, "w": 8, "h": 4 },
+      "datasource": "${datasource}",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "orientation": "horizontal",
+        "displayMode": "gradient"
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_input_records_total",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 20,
+      "title": "── FILTER ──",
+      "type": "text",
+      "gridPos": { "x": 0, "y": 15, "w": 24, "h": 1 },
+      "options": {
+        "content": "## 🔀 Filter",
+        "mode": "markdown"
+      }
+    },
+
+    {
+      "id": 21,
+      "title": "Filter - Records Processados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 16, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 22,
+      "title": "Filter - Records Dropped (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 8, "y": 16, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "red", "mode": "fixed" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_drop_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 23,
+      "title": "Filter - Records Emitidos (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 16, "y": 16, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "green", "mode": "fixed" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_emit_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 24,
+      "title": "Filter - Bytes Processados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 23, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_bytes_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 25,
+      "title": "Filter - Bytes Dropped (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 23, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "orange", "mode": "fixed" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_drop_bytes_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 26,
+      "title": "Filter - Records Adicionados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 30, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_filter_add_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 27,
+      "title": "Filter - Resumo Acumulado por Plugin",
+      "type": "table",
+      "gridPos": { "x": 12, "y": 30, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "options": {
+        "sortBy": [{ "displayName": "Value", "desc": true }]
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_filter_records_total",
+          "legendFormat": "records - {{name}}",
+          "refId": "A",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_filter_drop_records_total",
+          "legendFormat": "dropped - {{name}}",
+          "refId": "B",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_filter_emit_records_total",
+          "legendFormat": "emitted - {{name}}",
+          "refId": "C",
+          "instant": true
+        }
+      ]
+    },
+
+    {
+      "id": 30,
+      "title": "── OUTPUT ──",
+      "type": "text",
+      "gridPos": { "x": 0, "y": 37, "w": 24, "h": 1 },
+      "options": {
+        "content": "## 📤 Output",
+        "mode": "markdown"
+      }
+    },
+
+    {
+      "id": 31,
+      "title": "Output - Records Processados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 38, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_proc_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 32,
+      "title": "Output - Bytes Processados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 38, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_proc_bytes_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 33,
+      "title": "Output - Erros (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 45, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "red", "mode": "fixed" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_errors_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 34,
+      "title": "Output - Records Descartados (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 8, "y": 45, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "dark-red", "mode": "fixed" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_dropped_records_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 35,
+      "title": "Output - Retries (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 16, "y": 45, "w": 8, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "yellow", "mode": "fixed" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_retries_total[1m])",
+          "legendFormat": "retries - {{name}}",
+          "refId": "A"
+        },
+        {
+          "expr": "rate(fluentbit_output_retried_records_total[1m])",
+          "legendFormat": "retried records - {{name}}",
+          "refId": "B"
+        }
+      ]
+    },
+
+    {
+      "id": 36,
+      "title": "Output - Retries Failed (rate)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 52, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "dark-orange", "mode": "fixed" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "table", "placement": "bottom" }
+      },
+      "targets": [
+        {
+          "expr": "rate(fluentbit_output_retries_failed_total[1m])",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ]
+    },
+
+    {
+      "id": 37,
+      "title": "Output - Resumo Geral (acumulado)",
+      "type": "table",
+      "gridPos": { "x": 12, "y": 52, "w": 12, "h": 7 },
+      "datasource": "${datasource}",
+      "options": {
+        "sortBy": [{ "displayName": "Value", "desc": true }]
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      },
+      "targets": [
+        {
+          "expr": "fluentbit_output_proc_records_total",
+          "legendFormat": "proc_records - {{name}}",
+          "refId": "A",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_output_errors_total",
+          "legendFormat": "errors - {{name}}",
+          "refId": "B",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_output_dropped_records_total",
+          "legendFormat": "dropped - {{name}}",
+          "refId": "C",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_output_retries_total",
+          "legendFormat": "retries - {{name}}",
+          "refId": "D",
+          "instant": true
+        },
+        {
+          "expr": "fluentbit_output_retries_failed_total",
+          "legendFormat": "retries_failed - {{name}}",
+          "refId": "E",
+          "instant": true
+        }
+      ]
+    }
+
+  ]
+}

@@ -1,0 +1,93 @@
+service:
+  flush: 15
+  daemon: off
+  log_level: info
+  parsers_file: /fluent-bit/etc/parsers.yaml
+  # Expõe endpoint de métricas para o Prometheus
+  http_server: on
+  http_listen: 0.0.0.0
+  http_port: 2020
+
+pipeline:
+
+  inputs:
+
+    - name: tail
+      tag: legado.processamento
+      path: /home/tmp/log/*.log
+      read_from_head: true
+      refresh_interval: 2
+      db: /tmp/flb_legado.db
+      # Sem multiline.parser — cada linha é um registro independente
+      buffer_chunk_size: 10M
+      buffer_max_size: 50M
+      mem_buf_limit: 200M
+
+  filters:
+
+    # ===========================================================
+    # 1. ESTRUTURAR — extrai campos via regex linha a linha
+    # ===========================================================
+    - name: parser
+      match: legado.processamento
+      key_name: log
+      parser: vcx_clearing_parser
+      preserve_key: false
+      reserve_data: true
+
+    # ===========================================================
+    # 2. FILTRAR — mantém somente WARNING, ERROR e FATAL
+    # ===========================================================
+    - name: grep
+      match: legado.processamento
+      regex: level (ERROR|FATAL|WARNING)
+
+    # ===========================================================
+    # 3. DEDUPLICAR — descarta registros idênticos (mesmo
+    #    timestamp + mensagem) dentro de uma janela de 5 s
+    # ===========================================================
+    - name: lua
+      match: legado.processamento
+      script: /fluent-bit/etc/dedup.lua
+      call: dedup
+
+    # ===========================================================
+    # 4. ENRIQUECER — adiciona campo fixo de aplicação
+    # ===========================================================
+    - name: record_modifier
+      match: legado.processamento
+      record: aplicacao vcx-clearing
+
+    # ===========================================================
+    # 5. AGREGAR — acumula registros e emite payload em lote
+    # ===========================================================
+    - name: lua
+      match: legado.processamento
+      script: /fluent-bit/etc/aggregator.lua
+      call: aggregate
+
+  outputs:
+
+    # ===========================================================
+    # DEBUG — imprime no stdout para validação local
+    # ===========================================================
+    - name: stdout
+      match: legado.processamento
+      format: json_lines
+
+    # ===========================================================
+    # KAFKA — envia para o tópico de análise
+    # ===========================================================
+    - name: kafka
+      match: legado.processamento
+      brokers: kafka:9092                        # listener INTERNAL
+      topics: legado-rca-analysis
+      format: json
+      timestamp_key: timestamp
+      rdkafka.request.required.acks: all
+      rdkafka.compression.codec: snappy
+      rdkafka.message.send.max.retries: 5
+      rdkafka.retry.backoff.ms: 500
+      rdkafka.message.max.bytes: 52428800
+      rdkafka.socket.keepalive.enable: true
+      rdkafka.log_level: 4

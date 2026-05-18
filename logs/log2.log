@@ -1,0 +1,107 @@
+[2026-05-17 00:00:01.001] [INFO] [VCX-CLEARING] Iniciando ciclo de processamento diário - Data: 2026-05-17 | Ambiente: PRODUÇÃO
+[2026-05-17 00:00:02.112] [INFO] [VCX-CLEARING] Conexão com banco de dados estabelecida - Host: db-clearing-prod-01 | Pool: 20/20 conexões disponíveis
+[2026-05-17 00:00:03.234] [INFO] [VCX-CLEARING] Serviço VCX-CLEARING iniciado com sucesso - Versão: 4.2.1 | PID: 18472
+[2026-05-17 00:00:04.345] [INFO] [VCX-CLEARING] Carregando parâmetros de configuração - Arquivo: clearing-config.xml | Status: OK
+[2026-05-17 00:00:05.456] [INFO] [VCX-CLEARING] Conexão com VisaNet estabelecida - Host: visanet-prod.vcx.com.br | Porta: 8443 | Status: CONECTADO
+[2026-05-17 00:00:06.567] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Arquivo de liquidação recebido - Nome: SETT_VISA_20260517_001.txt | Tamanho: 2.4 MB | Registros: 1280
+[2026-05-17 00:00:07.678] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Iniciando validação estrutural do arquivo - Formato: ISO8583 | Encoding: UTF-8
+[2026-05-17 00:00:08.789] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Validação estrutural concluída - Registros válidos: 1280 | Registros inválidos: 0
+[2026-05-17 00:00:09.890] [INFO] [VCX-CLEARING] [TXN-987654400] Transação processada com sucesso - Valor: R$ 125,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:00:10.901] [INFO] [VCX-CLEARING] [TXN-987654401] Transação processada com sucesso - Valor: R$ 89,90 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:00:11.012] [INFO] [VCX-CLEARING] [TXN-987654402] Transação processada com sucesso - Valor: R$ 310,50 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:00:12.123] [INFO] [VCX-CLEARING] [TXN-987654403] Transação processada com sucesso - Valor: R$ 45,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:00:13.234] [INFO] [VCX-CLEARING] [TXN-987654404] Transação processada com sucesso - Valor: R$ 780,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:00:14.345] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 100/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:00:15.456] [DEBUG] [VCX-CLEARING] [TXN-987654405] Validando campos obrigatórios - MCC: 5411 | Terminal ID: TERM-00123 | Merchant ID: MERCH-44512
+[2026-05-17 00:00:16.567] [INFO] [VCX-CLEARING] [TXN-987654405] Transação processada com sucesso - Valor: R$ 220,00 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:00:17.678] [INFO] [VCX-CLEARING] [TXN-987654406] Transação processada com sucesso - Valor: R$ 55,75 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:00:18.789] [INFO] [VCX-CLEARING] [TXN-987654407] Transação processada com sucesso - Valor: R$ 1.200,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:00:19.890] [INFO] [VCX-CLEARING] [TXN-987654408] Transação processada com sucesso - Valor: R$ 340,90 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:00:20.901] [WARNING] [VCX-CLEARING] [TXN-987654409] Registro com diferença de valor - Valor original: 99,90 | Valor clearing: 99,00 | Diferença: R$ 0,90
+[2026-05-17 00:00:21.012] [INFO] [VCX-CLEARING] [TXN-987654410] Transação processada com sucesso - Valor: R$ 67,50 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:00:22.123] [INFO] [VCX-CLEARING] [TXN-987654411] Transação processada com sucesso - Valor: R$ 430,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:00:23.234] [INFO] [VCX-CLEARING] [TXN-987654412] Transação processada com sucesso - Valor: R$ 89,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:00:24.345] [INFO] [VCX-CLEARING] [TXN-987654413] Transação processada com sucesso - Valor: R$ 512,30 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:00:25.456] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 200/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:00:26.567] [INFO] [VCX-CLEARING] [TXN-987654414] Transação processada com sucesso - Valor: R$ 175,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:00:27.678] [INFO] [VCX-CLEARING] [TXN-987654415] Transação processada com sucesso - Valor: R$ 290,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:00:28.789] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial enviado para VisaNet - Lote: 1/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:00:29.890] [INFO] [VCX-CLEARING] [TXN-987654416] Transação processada com sucesso - Valor: R$ 88,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:00:30.901] [INFO] [VCX-CLEARING] [TXN-987654417] Transação processada com sucesso - Valor: R$ 630,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:00:31.012] [ERROR] [VCX-CLEARING] [TXN-987654418] Transação rejeitada no clearing - Response Code: 05 (Do Not Honor) | Motivo: Chargeback suspeito
+[2026-05-17 00:00:32.123] [INFO] [VCX-CLEARING] [TXN-987654419] Transação processada com sucesso - Valor: R$ 145,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:00:33.234] [INFO] [VCX-CLEARING] [TXN-987654420] Transação processada com sucesso - Valor: R$ 980,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:00:34.345] [INFO] [VCX-CLEARING] [TXN-987654421] Transação processada com sucesso - Valor: R$ 34,90 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:00:35.456] [INFO] [VCX-CLEARING] [TXN-987654422] Transação processada com sucesso - Valor: R$ 210,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:00:36.567] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 300/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:00:37.678] [INFO] [VCX-CLEARING] [TXN-987654423] Transação processada com sucesso - Valor: R$ 760,50 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:00:38.789] [INFO] [VCX-CLEARING] [TXN-987654424] Transação processada com sucesso - Valor: R$ 119,90 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:00:39.890] [DEBUG] [VCX-CLEARING] Verificando integridade do lote 2/13 - Hash MD5: a1b2c3d4e5f6 | Status: VÁLIDO
+[2026-05-17 00:00:40.901] [INFO] [VCX-CLEARING] [TXN-987654425] Transação processada com sucesso - Valor: R$ 450,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:00:41.012] [INFO] [VCX-CLEARING] [TXN-987654426] Transação processada com sucesso - Valor: R$ 23,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:00:42.123] [WARNING] [VCX-CLEARING] [FILE-SETT-20260517-001] Latência elevada detectada no processamento - Tempo atual: 850ms | Limite esperado: 500ms
+[2026-05-17 00:00:43.234] [INFO] [VCX-CLEARING] [TXN-987654427] Transação processada com sucesso - Valor: R$ 378,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:00:44.345] [INFO] [VCX-CLEARING] [TXN-987654428] Transação processada com sucesso - Valor: R$ 95,00 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:00:45.456] [INFO] [VCX-CLEARING] [TXN-987654429] Transação processada com sucesso - Valor: R$ 1.540,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:00:46.567] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial enviado para VisaNet - Lote: 2/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:00:47.678] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 400/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:00:48.789] [INFO] [VCX-CLEARING] [TXN-987654430] Transação processada com sucesso - Valor: R$ 66,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:00:49.890] [INFO] [VCX-CLEARING] [TXN-987654431] Transação processada com sucesso - Valor: R$ 820,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:00:50.901] [INFO] [VCX-CLEARING] [TXN-987654432] Transação processada com sucesso - Valor: R$ 490,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:00:51.012] [ERROR] [VCX-CLEARING] Falha na comunicação com banco emissor - Banco: Bradesco | Erro: SSLHandshakeException | Tentativa: 1/3
+[2026-05-17 00:00:52.123] [INFO] [VCX-CLEARING] Tentando reconexão com banco emissor - Banco: Bradesco | Tentativa: 2/3 | Aguardando: 5s
+[2026-05-17 00:00:57.234] [INFO] [VCX-CLEARING] Reconexão com banco emissor estabelecida - Banco: Bradesco | Status: CONECTADO
+[2026-05-17 00:00:58.345] [INFO] [VCX-CLEARING] [TXN-987654433] Transação processada com sucesso - Valor: R$ 230,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:00:59.456] [INFO] [VCX-CLEARING] [TXN-987654434] Transação processada com sucesso - Valor: R$ 115,50 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:01:00.567] [INFO] [VCX-CLEARING] [TXN-987654435] Transação processada com sucesso - Valor: R$ 75,00 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:01:01.678] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 500/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:01:02.789] [INFO] [VCX-CLEARING] [TXN-987654436] Transação processada com sucesso - Valor: R$ 899,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:01:03.890] [INFO] [VCX-CLEARING] [TXN-987654437] Transação processada com sucesso - Valor: R$ 412,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:01:04.901] [DEBUG] [VCX-CLEARING] Verificando integridade do lote 3/13 - Hash MD5: b2c3d4e5f6a1 | Status: VÁLIDO
+[2026-05-17 00:01:05.012] [INFO] [VCX-CLEARING] [TXN-987654438] Transação processada com sucesso - Valor: R$ 188,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:01:06.123] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial enviado para VisaNet - Lote: 3/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:01:07.234] [WARNING] [VCX-CLEARING] [TXN-987654439] Transação com tempo de resposta elevado - Tempo: 1200ms | Limite: 800ms | Banco: Santander
+[2026-05-17 00:01:08.345] [INFO] [VCX-CLEARING] [TXN-987654440] Transação processada com sucesso - Valor: R$ 560,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:01:09.456] [INFO] [VCX-CLEARING] [TXN-987654441] Transação processada com sucesso - Valor: R$ 44,90 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:01:10.567] [INFO] [VCX-CLEARING] [TXN-987654442] Transação processada com sucesso - Valor: R$ 1.350,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:01:11.678] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 600/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:01:12.789] [INFO] [VCX-CLEARING] [TXN-987654443] Transação processada com sucesso - Valor: R$ 267,00 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:01:13.890] [INFO] [VCX-CLEARING] [TXN-987654444] Transação processada com sucesso - Valor: R$ 730,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:01:14.901] [ERROR] [VCX-CLEARING] [TXN-987654445] Transação rejeitada no clearing - Response Code: 51 (Insufficient Funds) | Motivo: Saldo insuficiente
+[2026-05-17 00:01:15.012] [INFO] [VCX-CLEARING] [TXN-987654446] Transação processada com sucesso - Valor: R$ 320,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:01:16.123] [INFO] [VCX-CLEARING] [TXN-987654447] Transação processada com sucesso - Valor: R$ 158,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:01:17.234] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial enviado para VisaNet - Lote: 4/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:01:18.345] [INFO] [VCX-CLEARING] [TXN-987654448] Transação processada com sucesso - Valor: R$ 610,50 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:01:19.456] [INFO] [VCX-CLEARING] [TXN-987654449] Transação processada com sucesso - Valor: R$ 92,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:01:20.567] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 700/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:01:21.678] [DEBUG] [VCX-CLEARING] Verificando integridade do lote 4/13 - Hash MD5: c3d4e5f6a1b2 | Status: VÁLIDO
+[2026-05-17 00:01:22.789] [INFO] [VCX-CLEARING] [TXN-987654450] Transação processada com sucesso - Valor: R$ 475,00 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:01:23.890] [INFO] [VCX-CLEARING] [TXN-987654451] Transação processada com sucesso - Valor: R$ 38,50 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:01:24.901] [WARNING] [VCX-CLEARING] Uso de memória elevado detectado - Memoria usada: 78% | Limite de alerta: 75% | Ação: Monitorando
+[2026-05-17 00:01:25.012] [INFO] [VCX-CLEARING] [TXN-987654452] Transação processada com sucesso - Valor: R$ 1.100,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:01:26.123] [INFO] [VCX-CLEARING] [TXN-987654453] Transação processada com sucesso - Valor: R$ 245,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:01:27.234] [INFO] [VCX-CLEARING] [TXN-987654454] Transação processada com sucesso - Valor: R$ 583,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:01:28.345] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial enviado para VisaNet - Lote: 5/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:01:29.456] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 800/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:01:30.567] [INFO] [VCX-CLEARING] [TXN-987654455] Transação processada com sucesso - Valor: R$ 390,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:01:31.678] [INFO] [VCX-CLEARING] [TXN-987654456] Transação processada com sucesso - Valor: R$ 720,00 | Banco emissor: Nubank | Status: APROVADO
+[2026-05-17 00:01:32.789] [INFO] [VCX-CLEARING] [TXN-987654457] Transação processada com sucesso - Valor: R$ 59,90 | Banco emissor: Itaú | Status: APROVADO
+[2026-05-17 00:01:33.890] [INFO] [VCX-CLEARING] [TXN-987654458] Transação processada com sucesso - Valor: R$ 840,00 | Banco emissor: Caixa | Status: APROVADO
+[2026-05-17 00:01:34.901] [ERROR] [VCX-CLEARING] Falha no envio do arquivo para VisaNet - Arquivo: SETT_VISA_20260517_001.txt | Erro: Connection timeout | Tentativa: 1/3
+[2026-05-17 00:01:35.012] [INFO] [VCX-CLEARING] Tentando reenvio do lote para VisaNet - Lote: 6/13 | Tentativa: 2/3 | Aguardando: 10s
+[2026-05-17 00:01:45.123] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Lote parcial reenviado com sucesso para VisaNet - Lote: 6/13 | Registros: 100 | Status: ACEITO
+[2026-05-17 00:01:46.234] [INFO] [VCX-CLEARING] Checkpoint de processamento - Registros processados: 900/1280 | Tempo médio por registro: 0.05s
+[2026-05-17 00:01:47.345] [DEBUG] [VCX-CLEARING] Verificando integridade do lote 6/13 - Hash MD5: d4e5f6a1b2c3 | Status: VÁLIDO
+[2026-05-17 00:01:48.456] [INFO] [VCX-CLEARING] [TXN-987654459] Transação processada com sucesso - Valor: R$ 162,00 | Banco emissor: Banco do Brasil | Status: APROVADO
+[2026-05-17 00:01:49.567] [INFO] [VCX-CLEARING] [TXN-987654460] Transação processada com sucesso - Valor: R$ 495,00 | Banco emissor: Inter | Status: APROVADO
+[2026-05-17 00:01:50.678] [INFO] [VCX-CLEARING] [TXN-987654461] Transação processada com sucesso - Valor: R$ 308,00 | Banco emissor: Bradesco | Status: APROVADO
+[2026-05-17 00:01:51.789] [INFO] [VCX-CLEARING] [TXN-987654462] Transação processada com sucesso - Valor: R$ 2.000,00 | Banco emissor: Santander | Status: APROVADO
+[2026-05-17 00:01:52.890] [INFO] [VCX-CLEARING] [FILE-SETT-20260517-001] Todos os 13 lotes enviados com sucesso para VisaNet - Total registros: 1280 | Status: CONCLUÍDO
+[2026-05-17 00:01:53.901] [INFO] [VCX-CLEARING] Iniciando geração do arquivo de conciliação - Arquivo: CONC_VISA_20260517_001.txt | Registros: 1280
+[2026-05-17 00:01:54.012] [INFO] [VCX-CLEARING] Arquivo de conciliação gerado com sucesso - Arquivo: CONC_VISA_20260517_001.txt | Tamanho: 1.8 MB
+[2026-05-17 00:01:55.123] [INFO] [VCX-CLEARING] Calculando totais financeiros do ciclo - Valor total processado: R$ 198.432,50 | Total transações: 1280
+[2026-05-17 00:01:56.234] [INFO] [VCX-CLEARING] Totais financeiros calculados - Aprovadas: 1.274 | Rejeitadas: 6 | Taxa de aprovação: 99.53%
+[2026-05-17 00:01:57.345] [INFO] [VCX-CLEARING] Relatório diário gerado com sucesso - Arquivo: RPT_CLEARING_20260517.pdf | Destinatários: 5
+[2026-05-17 00:01:58.456] [INFO] [VCX-CLEARING] Encerrando conexões com bancos emissores - Total conexões fechadas: 7 | Status: OK
+[2026-05-17 00:01:59.567] [INFO] [VCX-CLEARING] Ciclo de processamento diário concluído com sucesso - Duração total: 00:01:58 | Próximo ciclo: 2026-05-18 00:00:00
+[2026-05-17 00:02:00.678] [INFO] [VCX-CLEARING] Serviço VCX-CLEARING encerrado normalmente - PID: 18472 | Uptime: 00:02:00

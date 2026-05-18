@@ -1,0 +1,14 @@
+apiVersion: 1
+
+providers:
+  - name: cartoes-provider
+    orgId: 1
+    folder: Monitoramento
+    folderUid: monitoramento-uid
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

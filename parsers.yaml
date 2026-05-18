@@ -1,0 +1,20 @@
+parsers:
+
+  - name: vcx_clearing_parser
+    format: regex
+    # Grupos capturados:
+    #   timestamp  → data/hora completa
+    #   level      → WARNING | ERROR | FATAL
+    #   sistema    → VCX-CLEARING
+    #   contexto   → opcional (FILE-SETT-... ou TXN-...)
+    #   mensagem   → texto livre até o fim da linha (sem espaços trailing)
+    regex: '^\[(?<timestamp>[^\]]+)\]\s+\[(?<level>[^\]]+)\]\s+\[(?<sistema>[^\]]+)\](?:\s+\[(?<contexto>[^\]]+)\])?\s+(?<mensagem>.+?)\s*$'
+    time_key: timestamp
+    time_format: '%Y-%m-%d %H:%M:%S.%L'
+    # Mantém o campo timestamp como string no record além de ser usado
+    # como time do evento
+    types: timestamp:string
+
+# Nota: multiline_parsers removido — o log possui uma entrada por linha,
+# o uso anterior de multiline.parser agrupava o arquivo inteiro em um
+# único record, impedindo o parser regex de extrair os campos.
